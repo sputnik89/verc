@@ -4,13 +4,15 @@ from unittest.mock import patch
 
 import z3
 
-from src import Unsupported, verify
+from verc import Unsupported, verify
 
 
 class VerifierTests(unittest.TestCase):
+    solver_mode = "baseline"
+
     def check(self, source, **options):
         # A stable filename lets tests check source locations without writing a file.
-        return verify(source, filename="test.c", **options)
+        return verify(source, filename="test.c", solver_mode=self.solver_mode, **options)
 
     def program(self, body, **options):
         # Keep one-line fixtures on line 1 so the expected diagnostic stays simple.
@@ -67,7 +69,7 @@ class VerifierTests(unittest.TestCase):
         self.assertEqual(result.status, "SAFE")
 
     def test_release_in_callee_with_source_trace(self):
-        source = Path("examples/use_after_free.c").read_text(encoding="utf-8")
+        source = (Path(__file__).resolve().parents[1] / "examples/use_after_free.c").read_text(encoding="utf-8")
         result = self.check(source, entry="verify")
         # The witness must show the callee entering and freeing the caller's allocation.
         self.assertEqual(result.status, "UNSAFE")
@@ -194,7 +196,7 @@ class VerifierTests(unittest.TestCase):
 
     def test_solver_unknown_is_incomplete(self):
         # Force unknown to make the test independent of solver speed.
-        with patch("src.smt.solver.z3.Solver") as solver:
+        with patch("verc.smt.solver.z3.Solver") as solver:
             solver.return_value.check.return_value = z3.unknown
             solver.return_value.reason_unknown.return_value = "test timeout"
             result = self.check("int test(int i) { if (i) return 1; return 0; }", entry="test")

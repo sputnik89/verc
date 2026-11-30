@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "verc"
+version = "0.1.0"
+description = "A symbolic memory-safety verifier for a restricted subset of sequential C"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "pycparser==3.0",
+    "z3-solver>=4.12",
+]
+
+[project.scripts]
+verc = "verc.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["verc*"]

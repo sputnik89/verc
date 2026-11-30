@@ -1,0 +1,231 @@
+[
+  {
+    "name": "safe_null_free",
+    "file": "cases/safe_null_free.c",
+    "category": "allocation",
+    "entry": "entry",
+    "expected_status": "SAFE"
+  },
+  {
+    "name": "safe_alias",
+    "file": "cases/safe_alias.c",
+    "category": "alias",
+    "entry": "entry",
+    "expected_status": "SAFE"
+  },
+  {
+    "name": "safe_symbolic_index",
+    "file": "cases/safe_symbolic_index.c",
+    "category": "array",
+    "entry": "entry",
+    "expected_status": "SAFE"
+  },
+  {
+    "name": "safe_branch_isolation",
+    "file": "cases/safe_branch_isolation.c",
+    "category": "branch",
+    "entry": "entry",
+    "expected_status": "SAFE"
+  },
+  {
+    "name": "safe_loop",
+    "file": "cases/safe_loop.c",
+    "category": "loop",
+    "entry": "entry",
+    "expected_status": "SAFE"
+  },
+  {
+    "name": "safe_callee_write",
+    "file": "cases/safe_callee_write.c",
+    "category": "call",
+    "entry": "entry",
+    "expected_status": "SAFE"
+  },
+  {
+    "name": "safe_recursion",
+    "file": "cases/safe_recursion.c",
+    "category": "recursion",
+    "entry": "entry",
+    "expected_status": "SAFE"
+  },
+  {
+    "name": "safe_one_past",
+    "file": "cases/safe_one_past.c",
+    "category": "array",
+    "entry": "entry",
+    "expected_status": "SAFE"
+  },
+  {
+    "name": "safe_symbolic_malloc",
+    "file": "cases/safe_symbolic_malloc.c",
+    "category": "allocation",
+    "entry": "entry",
+    "expected_status": "SAFE"
+  },
+  {
+    "name": "safe_char_array",
+    "file": "cases/safe_char_array.c",
+    "category": "character",
+    "entry": "entry",
+    "expected_status": "SAFE"
+  },
+  {
+    "name": "safe_vla",
+    "file": "cases/safe_vla.c",
+    "category": "array",
+    "entry": "entry",
+    "expected_status": "SAFE"
+  },
+  {
+    "name": "safe_repeated_access",
+    "file": "cases/safe_repeated_access.c",
+    "category": "reuse",
+    "entry": "entry",
+    "expected_status": "SAFE",
+    "loop_bound": 32
+  },
+  {
+    "name": "safe_branch_tree",
+    "file": "cases/safe_branch_tree.c",
+    "category": "branch",
+    "entry": "entry",
+    "expected_status": "SAFE"
+  },
+  {
+    "name": "safe_heap_update",
+    "file": "cases/safe_heap_update.c",
+    "category": "alias",
+    "entry": "entry",
+    "expected_status": "SAFE"
+  },
+  {
+    "name": "unsafe_use_after_free",
+    "file": "cases/unsafe_use_after_free.c",
+    "category": "alias",
+    "entry": "entry",
+    "expected_status": "UNSAFE",
+    "expected_kind": "use-after-free"
+  },
+  {
+    "name": "unsafe_double_free",
+    "file": "cases/unsafe_double_free.c",
+    "category": "alias",
+    "entry": "entry",
+    "expected_status": "UNSAFE",
+    "expected_kind": "double-free"
+  },
+  {
+    "name": "unsafe_null",
+    "file": "cases/unsafe_null.c",
+    "category": "allocation",
+    "entry": "entry",
+    "expected_status": "UNSAFE",
+    "expected_kind": "null-dereference"
+  },
+  {
+    "name": "unsafe_invalid_free",
+    "file": "cases/unsafe_invalid_free.c",
+    "category": "allocation",
+    "entry": "entry",
+    "expected_status": "UNSAFE",
+    "expected_kind": "invalid-free"
+  },
+  {
+    "name": "unsafe_negative_index",
+    "file": "cases/unsafe_negative_index.c",
+    "category": "array",
+    "entry": "entry",
+    "expected_status": "UNSAFE",
+    "expected_kind": "out-of-bounds"
+  },
+  {
+    "name": "unsafe_upper_index",
+    "file": "cases/unsafe_upper_index.c",
+    "category": "array",
+    "entry": "entry",
+    "expected_status": "UNSAFE",
+    "expected_kind": "out-of-bounds"
+  },
+  {
+    "name": "unsafe_loop_late",
+    "file": "cases/unsafe_loop_late.c",
+    "category": "loop",
+    "entry": "entry",
+    "expected_status": "UNSAFE",
+    "expected_kind": "out-of-bounds",
+    "loop_bound": 9
+  },
+  {
+    "name": "unsafe_callee_free",
+    "file": "cases/unsafe_callee_free.c",
+    "category": "call",
+    "entry": "entry",
+    "expected_status": "UNSAFE",
+    "expected_kind": "use-after-free"
+  },
+  {
+    "name": "unsafe_recursive_free",
+    "file": "cases/unsafe_recursive_free.c",
+    "category": "recursion",
+    "entry": "entry",
+    "expected_status": "UNSAFE",
+    "expected_kind": "use-after-free"
+  },
+  {
+    "name": "unsafe_scope",
+    "file": "cases/unsafe_scope.c",
+    "category": "scope",
+    "entry": "entry",
+    "expected_status": "UNSAFE",
+    "expected_kind": "use-after-scope"
+  },
+  {
+    "name": "unsafe_row_bounds",
+    "file": "cases/unsafe_row_bounds.c",
+    "category": "array",
+    "entry": "entry",
+    "expected_status": "UNSAFE",
+    "expected_kind": "out-of-bounds"
+  },
+  {
+    "name": "unsafe_malloc_failure",
+    "file": "cases/unsafe_malloc_failure.c",
+    "category": "allocation",
+    "entry": "entry",
+    "expected_status": "UNSAFE",
+    "expected_kind": "null-dereference"
+  },
+  {
+    "name": "incomplete_loop",
+    "file": "cases/incomplete_loop.c",
+    "category": "bound",
+    "entry": "entry",
+    "expected_status": "INCOMPLETE",
+    "expected_reason": "loop bound 8 reached"
+  },
+  {
+    "name": "incomplete_recursion",
+    "file": "cases/incomplete_recursion.c",
+    "category": "bound",
+    "entry": "entry",
+    "expected_status": "INCOMPLETE",
+    "expected_reason": "recursion bound 2 reached",
+    "recursion_bound": 2
+  },
+  {
+    "name": "incomplete_uninitialized",
+    "file": "cases/incomplete_uninitialized.c",
+    "category": "undefined",
+    "entry": "entry",
+    "expected_status": "INCOMPLETE",
+    "expected_reason": "uninitialized array element"
+  },
+  {
+    "name": "incomplete_overflow",
+    "file": "cases/incomplete_overflow.c",
+    "category": "undefined",
+    "entry": "entry",
+    "expected_status": "INCOMPLETE",
+    "expected_reason": "signed int overflow"
+  }
+]

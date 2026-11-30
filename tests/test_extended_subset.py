@@ -2,12 +2,17 @@
 
 import unittest
 
-from src import Unsupported, verify
+from verc import Unsupported, verify
 
 
 class ExtendedSubsetTests(unittest.TestCase):
+    solver_mode = "baseline"
+
+    def check(self, source, **options):
+        return verify(source, solver_mode=self.solver_mode, **options)
+
     def main(self, body, **options):
-        return verify(f"int main(void) {{ {body} }}", **options)
+        return self.check(f"int main(void) {{ {body} }}", **options)
 
     def test_for_scope_continue_update_and_break(self):
         result = self.main("""
@@ -51,7 +56,7 @@ class ExtendedSubsetTests(unittest.TestCase):
         self.assertEqual(result.status, "SAFE")
 
     def test_character_input_and_array_parameter(self):
-        result = verify("""
+        result = self.check("""
             int helper(char a[2]) { return a[1]; }
             int entry(unsigned char byte) {
                 char text[] = "az";
@@ -82,7 +87,7 @@ class ExtendedSubsetTests(unittest.TestCase):
         self.assertEqual(result.violation.trace[-1].values["length"], 2)
 
     def test_vla_lengths_are_evaluated_once(self):
-        result = verify("""
+        result = self.check("""
             int entry(int n) {
                 if (n < 2 || n > 5) return 0;
                 int a[2][n];
@@ -95,7 +100,7 @@ class ExtendedSubsetTests(unittest.TestCase):
             }
         """, entry="entry")
         self.assertEqual(result.status, "SAFE")
-        result = verify("int entry(int n) { int a[n]; return 0; }", entry="entry")
+        result = self.check("int entry(int n) { int a[n]; return 0; }", entry="entry")
         self.assertEqual(result.status, "INCOMPLETE")
         self.assertIn("nonpositive array bound", result.incomplete_reasons[0])
 
@@ -112,7 +117,7 @@ class ExtendedSubsetTests(unittest.TestCase):
         self.assertEqual(result.violation.kind, "use-after-scope")
         result = self.main("int *p; for (;;) { int a[1] = {2}; p = a; break; } return *p;")
         self.assertEqual(result.violation.kind, "use-after-scope")
-        result = verify("int *f(void) { int a[1]; return a; } int main(void) { int *p = f(); return *p; }")
+        result = self.check("int *f(void) { int a[1]; return a; } int main(void) { int *p = f(); return *p; }")
         self.assertEqual(result.violation.kind, "use-after-scope")
 
     def test_free_rejects_automatic_array(self):
@@ -133,9 +138,9 @@ class ExtendedSubsetTests(unittest.TestCase):
                         return value;
                     }}
                 """
-                safe = verify(source.replace("INDEX", "n - 1"), entry="entry")
+                safe = self.check(source.replace("INDEX", "n - 1"), entry="entry")
                 self.assertEqual(safe.status, "SAFE")
-                bad = verify(source.replace("INDEX", "n"), entry="entry")
+                bad = self.check(source.replace("INDEX", "n"), entry="entry")
                 self.assertEqual(bad.violation.kind, "out-of-bounds")
                 self.assertEqual(bad.violation.trace[-1].values["length"], bad.violation.inputs["n"])
 
