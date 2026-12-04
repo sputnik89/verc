@@ -18,8 +18,6 @@ Destination = c_ast.Node | None
 class EndScope:
     """Drop the block's locals after its last statement."""
 
-    pass
-
 
 @dataclass(frozen=True)
 class Loop:

@@ -1,84 +1,84 @@
 [
   {
     "name": "safe_null_free",
-    "file": "cases/safe_null_free.c",
+    "file": "cases/safe/null_free.c",
     "category": "allocation",
     "entry": "entry",
     "expected_status": "SAFE"
   },
   {
     "name": "safe_alias",
-    "file": "cases/safe_alias.c",
+    "file": "cases/safe/alias.c",
     "category": "alias",
     "entry": "entry",
     "expected_status": "SAFE"
   },
   {
     "name": "safe_symbolic_index",
-    "file": "cases/safe_symbolic_index.c",
+    "file": "cases/safe/symbolic_index.c",
     "category": "array",
     "entry": "entry",
     "expected_status": "SAFE"
   },
   {
     "name": "safe_branch_isolation",
-    "file": "cases/safe_branch_isolation.c",
+    "file": "cases/safe/branch_isolation.c",
     "category": "branch",
     "entry": "entry",
     "expected_status": "SAFE"
   },
   {
     "name": "safe_loop",
-    "file": "cases/safe_loop.c",
+    "file": "cases/safe/loop.c",
     "category": "loop",
     "entry": "entry",
     "expected_status": "SAFE"
   },
   {
     "name": "safe_callee_write",
-    "file": "cases/safe_callee_write.c",
+    "file": "cases/safe/callee_write.c",
     "category": "call",
     "entry": "entry",
     "expected_status": "SAFE"
   },
   {
     "name": "safe_recursion",
-    "file": "cases/safe_recursion.c",
+    "file": "cases/safe/recursion.c",
     "category": "recursion",
     "entry": "entry",
     "expected_status": "SAFE"
   },
   {
     "name": "safe_one_past",
-    "file": "cases/safe_one_past.c",
+    "file": "cases/safe/one_past.c",
     "category": "array",
     "entry": "entry",
     "expected_status": "SAFE"
   },
   {
     "name": "safe_symbolic_malloc",
-    "file": "cases/safe_symbolic_malloc.c",
+    "file": "cases/safe/symbolic_malloc.c",
     "category": "allocation",
     "entry": "entry",
     "expected_status": "SAFE"
   },
   {
     "name": "safe_char_array",
-    "file": "cases/safe_char_array.c",
+    "file": "cases/safe/char_array.c",
     "category": "character",
     "entry": "entry",
     "expected_status": "SAFE"
   },
   {
     "name": "safe_vla",
-    "file": "cases/safe_vla.c",
+    "file": "cases/safe/vla.c",
     "category": "array",
     "entry": "entry",
     "expected_status": "SAFE"
   },
   {
     "name": "safe_repeated_access",
-    "file": "cases/safe_repeated_access.c",
+    "file": "cases/safe/repeated_access.c",
     "category": "reuse",
     "entry": "entry",
     "expected_status": "SAFE",
@@ -86,21 +86,21 @@
   },
   {
     "name": "safe_branch_tree",
-    "file": "cases/safe_branch_tree.c",
+    "file": "cases/safe/branch_tree.c",
     "category": "branch",
     "entry": "entry",
     "expected_status": "SAFE"
   },
   {
     "name": "safe_heap_update",
-    "file": "cases/safe_heap_update.c",
+    "file": "cases/safe/heap_update.c",
     "category": "alias",
     "entry": "entry",
     "expected_status": "SAFE"
   },
   {
     "name": "unsafe_use_after_free",
-    "file": "cases/unsafe_use_after_free.c",
+    "file": "cases/unsafe/use_after_free.c",
     "category": "alias",
     "entry": "entry",
     "expected_status": "UNSAFE",
@@ -108,7 +108,7 @@
   },
   {
     "name": "unsafe_double_free",
-    "file": "cases/unsafe_double_free.c",
+    "file": "cases/unsafe/double_free.c",
     "category": "alias",
     "entry": "entry",
     "expected_status": "UNSAFE",
@@ -116,7 +116,7 @@
   },
   {
     "name": "unsafe_null",
-    "file": "cases/unsafe_null.c",
+    "file": "cases/unsafe/null.c",
     "category": "allocation",
     "entry": "entry",
     "expected_status": "UNSAFE",
@@ -124,7 +124,7 @@
   },
   {
     "name": "unsafe_invalid_free",
-    "file": "cases/unsafe_invalid_free.c",
+    "file": "cases/unsafe/invalid_free.c",
     "category": "allocation",
     "entry": "entry",
     "expected_status": "UNSAFE",
@@ -132,7 +132,7 @@
   },
   {
     "name": "unsafe_negative_index",
-    "file": "cases/unsafe_negative_index.c",
+    "file": "cases/unsafe/negative_index.c",
     "category": "array",
     "entry": "entry",
     "expected_status": "UNSAFE",
@@ -140,7 +140,7 @@
   },
   {
     "name": "unsafe_upper_index",
-    "file": "cases/unsafe_upper_index.c",
+    "file": "cases/unsafe/upper_index.c",
     "category": "array",
     "entry": "entry",
     "expected_status": "UNSAFE",
@@ -148,7 +148,7 @@
   },
   {
     "name": "unsafe_loop_late",
-    "file": "cases/unsafe_loop_late.c",
+    "file": "cases/unsafe/loop_late.c",
     "category": "loop",
     "entry": "entry",
     "expected_status": "UNSAFE",
@@ -157,7 +157,7 @@
   },
   {
     "name": "unsafe_callee_free",
-    "file": "cases/unsafe_callee_free.c",
+    "file": "cases/unsafe/callee_free.c",
     "category": "call",
     "entry": "entry",
     "expected_status": "UNSAFE",
@@ -165,7 +165,7 @@
   },
   {
     "name": "unsafe_recursive_free",
-    "file": "cases/unsafe_recursive_free.c",
+    "file": "cases/unsafe/recursive_free.c",
     "category": "recursion",
     "entry": "entry",
     "expected_status": "UNSAFE",
@@ -173,7 +173,7 @@
   },
   {
     "name": "unsafe_scope",
-    "file": "cases/unsafe_scope.c",
+    "file": "cases/unsafe/scope.c",
     "category": "scope",
     "entry": "entry",
     "expected_status": "UNSAFE",
@@ -181,7 +181,7 @@
   },
   {
     "name": "unsafe_row_bounds",
-    "file": "cases/unsafe_row_bounds.c",
+    "file": "cases/unsafe/row_bounds.c",
     "category": "array",
     "entry": "entry",
     "expected_status": "UNSAFE",
@@ -189,7 +189,7 @@
   },
   {
     "name": "unsafe_malloc_failure",
-    "file": "cases/unsafe_malloc_failure.c",
+    "file": "cases/unsafe/malloc_failure.c",
     "category": "allocation",
     "entry": "entry",
     "expected_status": "UNSAFE",
@@ -197,7 +197,7 @@
   },
   {
     "name": "incomplete_loop",
-    "file": "cases/incomplete_loop.c",
+    "file": "cases/incomplete/loop.c",
     "category": "bound",
     "entry": "entry",
     "expected_status": "INCOMPLETE",
@@ -205,7 +205,7 @@
   },
   {
     "name": "incomplete_recursion",
-    "file": "cases/incomplete_recursion.c",
+    "file": "cases/incomplete/recursion.c",
     "category": "bound",
     "entry": "entry",
     "expected_status": "INCOMPLETE",
@@ -214,7 +214,7 @@
   },
   {
     "name": "incomplete_uninitialized",
-    "file": "cases/incomplete_uninitialized.c",
+    "file": "cases/incomplete/uninitialized.c",
     "category": "undefined",
     "entry": "entry",
     "expected_status": "INCOMPLETE",
@@ -222,7 +222,7 @@
   },
   {
     "name": "incomplete_overflow",
-    "file": "cases/incomplete_overflow.c",
+    "file": "cases/incomplete/overflow.c",
     "category": "undefined",
     "entry": "entry",
     "expected_status": "INCOMPLETE",

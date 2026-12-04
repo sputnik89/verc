@@ -126,3 +126,7 @@ class SolverTests(unittest.TestCase):
     def test_invalid_mode_rejected_before_parsing(self):
         with self.assertRaisesRegex(ValueError, "unknown solver mode"):
             verify("not C", solver_mode="typo")
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -6,7 +6,7 @@ from math import prod
 from pycparser import c_ast
 import z3
 
-from ..program.model import ArrayType, CType, Program, byte_width
+from ..program.model import CType, Program, byte_width
 from ..program.semantics import (
     ARITHMETIC_OPERATORS, division_defined, integer_binary, integer_division, pointer_equality,
 )

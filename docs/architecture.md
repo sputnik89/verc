@@ -35,4 +35,4 @@ result = verify(source, entry="main", solver_mode="incremental-cache")
 print(result.status, result.solver_calls, result.cache_hits)
 ```
 
-The installed package contains only the verifier. Examples, regression tests, and the benchmark runner remain repository resources. Run `python -m benchmarks.run` from the repository root after installing the package.
+The installed package contains only the verifier. Examples, regression tests, generated stress suites, and the benchmark runner remain repository resources. Correctness tooling lives under `tests/` (`tests/unit/` for deterministic regressions and `tests/stress/` for generative oracle suites); solver performance evaluation lives under `benchmarks/`. From the repository root after installing the package, run `python -m tests.stress` for pointer stress testing or `python -m benchmarks` for performance evaluation. See the [test guide](../tests/README.md) and [benchmark guide](../benchmarks/README.md) for commands and output locations.

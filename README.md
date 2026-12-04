@@ -23,21 +23,26 @@ For a pip installation instead of uv, create and activate a Python 3.10+ virtual
 
 ```sh
 uv run --locked python -m unittest discover -s tests -v
-uv run --locked python -m benchmarks.run
+uv run --locked python -m benchmarks
+uv run --locked python -m tests.stress --cases 600
 ```
 
 Benchmarks check expected verdicts and replay counterexample inputs. New results go to ignored, timestamped directories under `artifacts/benchmarks/`. Selected reference runs are preserved under `benchmarks/results/`.
+
+The [pointer stress suite](tests/README.md#differential-pointer-stress-suite) checks generated programs and their error witnesses against an independent concrete-memory oracle in all three solver modes. New runs write to `artifacts/stress/`, while the 600-case reference summary and archive live under [`tests/stress/results/2026-12-01/`](tests/stress/results/2026-12-01/).
 
 ## Repository guide
 
 | Location | Purpose |
 |---|---|
 | `src/verc/` | Installable verifier package and CLI |
-| `tests/` | Semantic and solver regression tests |
+| [tests/](tests/README.md) | Layered unit suites (`unit/`) and generative differential-oracle stress testing (`stress/`) |
 | `examples/` | Small quick-start programs |
-| [benchmarks/](benchmarks/README.md) | Cases, expected outcomes, runner, and reference results |
+| [benchmarks/](benchmarks/README.md) | Solver performance harness, verdict-grouped C workloads (`cases/`), and reference results |
 | [docs/language.md](docs/language.md) | Supported C subset, bounds, and verdict semantics |
 | [docs/architecture.md](docs/architecture.md) | Implementation layers, solver strategies, and API |
 | [docs/evaluation.md](docs/evaluation.md) | Recorded findings and limitations |
-| [docs/project/](docs/project/) | Project proposal and supporting documents |
-| `artifacts/` | Ignored local outputs and temporary files |
+| `project/` | Course deliverables: [`proposal/`](project/proposal/), [`report/`](project/report/), and [`presentation/`](project/presentation/README.md) |
+| `artifacts/` | Ignored local outputs created on demand by benchmark and stress runs |
+
+Keep verifier implementation under `src/verc/`, correctness checks under `tests/`, and performance measurement under `benchmarks/`. Put runnable user examples in `examples/`, technical design and evaluation notes in `docs/`, and formal course deliverables under `project/`. Generated programs, logs, and scratch results belong under `artifacts/`; retain published benchmark and stress-test evidence under `benchmarks/results/` and `tests/stress/results/`.

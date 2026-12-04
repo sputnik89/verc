@@ -1,0 +1,52 @@
+{
+  "summary": {
+    "seed": 20261202,
+    "programs": 600,
+    "verification_runs": 1800,
+    "concrete_valuations": 17586,
+    "witnesses_checked": 1089,
+    "expected_statuses": {
+      "SAFE": 141,
+      "INCOMPLETE": 96,
+      "UNSAFE": 363
+    },
+    "families": {
+      "contents": 150,
+      "initialization": 150,
+      "offsets": 150,
+      "lifetime": 150
+    },
+    "failures": 0,
+    "solver_calls": 59486,
+    "cache_hits": 169,
+    "elapsed_seconds": 39.34926345804706,
+    "python": "3.12.14",
+    "z3": "5.4.1",
+    "source_sha256": {
+      "benchmarks/pointer_stress.py": "245b42b1e5a49992f164c276d8fb769b4bfa256d03cc082dd3b33269b3fad96f",
+      "src/verc/__init__.py": "286ee649a12501aeda60a3d51092121b6c495d9687b07c3c54bb6bef71bbe882",
+      "src/verc/__main__.py": "35a30d302b70da74c5c859c33fe48218129233ebdc2614099989243c9ea6f56f",
+      "src/verc/cli.py": "4e8ea0ba173a328b7d65890ecf607cb540f17bf3d3685827b22f00f27752ccc2",
+      "src/verc/diagnostics.py": "6b6e85bb1621a3001b9419d8a0d0109261762f520aca39a007f9f6b3284fb3a4",
+      "src/verc/execution/__init__.py": "e9cd089514fe2f57745ebabb1008e4f0b44b230d5108b6f0e5b4226ea6ccb934",
+      "src/verc/execution/arrays.py": "92c86782c0822d72a14b5b68a3b07198d3a2117ab58adb0669f8df5d91b1aeb8",
+      "src/verc/execution/checks.py": "87ab7cb772419acd2ec1bbb700c5b826d8a3d03ffe18527b91f6c6ceaf777ef8",
+      "src/verc/execution/engine.py": "46f7e8cbefa284952c1f5ff2d58987f1f62130e2c876f4dad984402ee1c7bc8b",
+      "src/verc/execution/expressions.py": "245ccf2b309835f7f869519a9bff549ea0d88c850163f3be9548d1efc85ac32a",
+      "src/verc/execution/state.py": "dd1621c674b3171ec1e5e58e965082940faffddb78b34c20b5ab62e9f8992976",
+      "src/verc/frontend/__init__.py": "f35112d7e4f7517c439fa31c9dfe605e746ab23e91355167a4542207e484b77d",
+      "src/verc/frontend/arrays.py": "4fab88ed48077c30a561e9e65d8adf85cfdd95e365f6fffe20e55a9a6317fa5e",
+      "src/verc/frontend/parser.py": "78e3f3447a7623cf3b3ca457dc33de93ae3b1695d1584b72ee5a106cd8c35bf4",
+      "src/verc/frontend/validation.py": "6a76f12f1f8e51f16c208fd9507e7d4f79d9c16f7edf68e9c29b0b4f0285dcda",
+      "src/verc/program/__init__.py": "c24eca446985adfdaa56731e93ef31b68e3e5ca90c86ac355f0a953f32c0b881",
+      "src/verc/program/heap.py": "5e096d3bfbf67681f43818e9795e33c057deafa403fd2536a26f5efa51b10aba",
+      "src/verc/program/model.py": "38f1c860371a14e0bbc076625b6d114d69459197610ace1c63f213f76531c8e1",
+      "src/verc/program/semantics.py": "86bf551c4f499ca70681dae8b2d66c80b67cc0346a68e71ba3ef15a7a3027a13",
+      "src/verc/program/values.py": "d0363f6b1a2c2f8db673dac778f1fd41a6a64eea124fbb2b8055cde00b573cef",
+      "src/verc/smt/__init__.py": "7fee0daec7cc1709f51724228e756b4bd89eb85953cff819ae2c85b74a6b513c",
+      "src/verc/smt/solver.py": "3689c75af5aa69ca704ec7fd4b9ae2413a0400a5c7177c03e42c80e4cfe8da81",
+      "uv.lock": "cb3d7f580d5fb3b248a4185eb49fdf36ae2bc312bb9e291487623a8ccc0924b4"
+    }
+  },
+  "failures": []
+}

@@ -1,41 +1,95 @@
-# Solver reuse evaluation
+# Solver Reuse Benchmark Harness (`benchmarks/`)
 
-The suite contains 30 small C programs: 14 expected `SAFE`, 12 expected `UNSAFE`, and four expected `INCOMPLETE`. The manifest records the entry point, expected verdict, violation kind or incomplete reason, and any nondefault exploration bounds. Cases cover aliases, allocation failure, symbolic indices and sizes, branches, loops, calls, recursion, automatic storage lifetime, characters, and undefined behavior.
+`benchmarks/` measures verification wall-clock time, Z3 solver time, query counts, and cache hit rates across `baseline`, `incremental`, and `incremental-cache` modes on 30 fixed C workloads, while checking every verdict and replaying `UNSAFE` counterexample witnesses.
 
-Two cases deliberately exercise reuse: `safe_repeated_access` repeats accesses at one symbolic index for 32 iterations, while `safe_branch_tree` explores combinations of four independent branch conditions. The remaining cases include small checks with few or no solver calls, where bookkeeping overhead may outweigh reuse.
+## Directory layout
 
-## Reproduce
+| Path | Role |
+|---|---|
+| `cases/safe/` | 14 verified-safe workloads (aliases, symbolic indices/sizes, VLAs, branches, loops, calls, recursion, and repeated-access reuse) |
+| `cases/unsafe/` | 12 bug-triggering workloads spanning all six spatial and temporal violation kinds |
+| `cases/incomplete/` | 4 workloads reaching loop/recursion cutoffs or guarded undefined behavior (overflow, uninitialized read) |
+| `manifest.json` | Workload registry defining `name`, `file`, `category`, `entry`, `expected_status`, `expected_kind` / `expected_reason`, and custom bounds |
+| `__main__.py` | Package entry point for `python -m benchmarks` |
+| `runner.py` | Subprocess trial driver, mode-order rotation, and concrete C witness replay |
+| `report.py` | Per-case median/range statistics, geometric-mean aggregation, CSV/JSON serialization, and SHA-256 provenance |
+| [`results/2026-11-30/`](results/2026-11-30/) | Preserved 5-repetition reference benchmark data and source snapshot (analyzed in [`docs/evaluation.md`](../docs/evaluation.md)) |
 
-From the repository root, with Python 3.10 or later and the package installed (`uv sync --locked`):
+## Running the benchmark harness
+
+Run commands from the repository root after installing the environment (`uv sync --locked`).
+
+Run the full 30-case suite with the standard protocol (1 warmup + 5 measured repetitions per case and solver mode, 540 worker subprocesses total):
 
 ```sh
-uv run --locked python -m unittest discover -s tests -v
-uv run --locked python -m benchmarks.run --repetitions 5 --warmups 1
+uv run --locked python -m benchmarks
 ```
 
-The lockfile records the development environment. The historical reference run and its original source snapshot are documented in [the evaluation report](../docs/evaluation.md).
+Run one or more specific cases by manifest name:
 
-Use `--case safe_repeated_access` to select a case; repeat `--case` for several. `--output PATH` selects a new output directory. Existing output directories are rejected to prevent overwriting a previous run. `--solver-timeout-ms` defaults to 1000 per query, and `--timeout-seconds` defaults to 30 per worker process. Normal verifier exit codes do not signal a failed benchmark: the runner exits nonzero if an expected verdict, violation, incomplete reason, or witness replay fails, or a worker errors or times out.
+```sh
+uv run --locked python -m benchmarks --case safe_repeated_access --case safe_branch_tree
+```
 
-## Measurement and correctness checks
+Run a fast single-pass check or customize repetitions, timeouts, and output location:
 
-- Run each case and solver mode in a fresh process, sequentially, with deterministic Python hashing. Rotate mode order across cases and repetitions. One unrecorded warmup per case/mode precedes five measured repetitions; solver state and query caches never persist between runs.
-- Measure `verify()` from parsing through result construction. Interpreter startup, imports, source-file reading, result serialization, and witness replay are excluded. The process timeout includes startup and imports.
-- Check every warmup and measured verdict against the manifest. Unsafe cases must have the expected violation kind; incomplete cases must contain the expected reason. All three modes run the same program with the same bounds and per-query timeout.
-- Replay the first measured unsafe witness from each mode by adding a wrapper with concrete entry arguments and checking it with the baseline backend. Require the same violation kind and original source location. This validates the reported inputs under the verifier's memory model; allocator outcomes remain nondeterministic. It is not native C execution or an independent proof of the memory model.
-- Report per-case medians, minimums, and maximums for total runtime, and medians for solver time, calls, and cache hits. A cache hit counts a skipped Z3 check, not a simplification shortcut. SAT feasibility entries without models must be solved again when a witness is needed; unknown results are never reused.
-- Aggregate only cases whose measured repetitions all match expectations in every mode. Aggregate times and counts are sums of per-case medians. Geometric mean speedup weights each case equally and differs from the ratio of aggregate times. Failures and replay results remain in the raw report even if a case is excluded from aggregates.
+```sh
+uv run --locked python -m benchmarks --repetitions 1 --warmups 0
+uv run --locked python -m benchmarks --repetitions 5 --warmups 1 --output artifacts/benchmarks/my-run
+```
 
-`solver_seconds` includes assertion loading, checks, model retrieval, and incremental stack operations. It excludes solver construction, formula simplification, and cache lookup/insertion; those costs remain included in total runtime. Compare total runtime when judging the optimization's benefit.
+| Flag | Default | Description |
+|---|---|---|
+| `--repetitions N` | `5` | Measured trials per `(case, mode)` after warmups (`>= 1`) |
+| `--warmups N` | `1` | Unrecorded warmup trials per `(case, mode)` (`>= 0`, still checked for correctness) |
+| `--case NAME` | all 30 | Manifest case name to run; pass `--case` multiple times to select a subset |
+| `--output PATH` | `artifacts/benchmarks/<UTC-timestamp>` | Destination directory for `results.json`, `summary.csv`, and `runs.csv` (must not already exist) |
+| `--solver-timeout-ms MS` | `1000` | Per-query Z3 timeout passed to `verc.verify()` |
+| `--timeout-seconds SEC` | `30` | Hard wall-clock timeout per isolated Python worker subprocess |
 
-## Outputs and reference runs
+### Measurement protocol and exit status
 
-Each ordinary run writes to a fresh `artifacts/benchmarks/<UTC timestamp>/` directory, which Git ignores. Every run produces:
+- **Subprocess isolation:** Every `(case, mode, round)` trial runs in a fresh Python subprocess with `PYTHONHASHSEED=0` and `PYTHONDONTWRITEBYTECODE=1`, rotating the order of `baseline`, `incremental`, and `incremental-cache` across cases and rounds so OS/library caching does not favor one mode.
+- **Timing boundary:** Worker subprocesses time `verc.verify()` directly (`perf_counter()`), excluding Python startup, imports, C file reading, JSON serialization, and witness replay.
+- **Correctness & witness replay:** Every trial must match `manifest.json` (`expected_status`, `expected_kind`, and `expected_reason`). On the first measured repetition (`repetition == 0`) of each `UNSAFE` case, the runner appends a concrete C wrapper `benchmark_replay()` passing the reported witness inputs and verifies under `baseline` that the exact violation kind and source location reproduce.
+- **Exit code:** Exits `0` when `failures` is empty across all warmups, measured trials, and witness replays (`1` otherwise; normal verifier `UNSAFE`/`INCOMPLETE` verdicts on expected cases count as passing).
 
-- `results.json`: environment and source SHA-256 hashes, all measured results and traces, replay checks, failures, per-case summaries, and aggregates.
-- `runs.csv`: one row per measured case/mode/repetition.
-- `summary.csv`: per-case medians, ranges, counts, and speedups relative to baseline.
+## Reported metrics and output files
 
-Keep scratch measurements under `artifacts/`. To retain a run as project evidence, copy its complete directory to a descriptive, unique directory under `benchmarks/results/`, include the corresponding source snapshot or source revision, and link it from `docs/evaluation.md`. Treat retained runs as immutable.
+During execution, the harness prints `[k/N] <case_name>: ok|FAILED` as each case finishes, followed by a JSON summary (`failures`, `replays`, `aggregates`) and the output path (`artifacts/benchmarks/<UTC-timestamp>/`). Each output directory contains `results.json`, `summary.csv`, and `runs.csv`.
 
-The [2026-11-30 reference run](results/2026-11-30/) contains the original result files and a verified source archive. [Findings and limitations](../docs/evaluation.md) are kept separately from this runner guide.
+### 1. Suite-level aggregate metrics (`stdout` and `results.json["aggregates"]`)
+
+Computed for each solver mode across all cases whose measured repetitions succeeded in all three modes:
+
+| Metric | Meaning |
+|---|---|
+| `mode` | Solver backend (`baseline`, `incremental`, or `incremental-cache`) |
+| `cases` | Number of complete benchmark cases included in the aggregate (`30` on a clean full run) |
+| `total_seconds` | Sum of per-case median `verify()` wall-clock times (parsing, validation, symbolic execution, `z3.simplify`, cache lookup/insertion, and Z3 solving) |
+| `solver_seconds` | Sum of per-case median Z3 engine times (assertion loading, `solver.check()`, model extraction, and incremental `push`/`pop`; excludes solver construction, `z3.simplify`, and Python cache hashing) |
+| `solver_calls` | Sum of per-case median nontrivial Z3 `solver.check()` calls (conditions folded to `True`/`False` by `z3.simplify` make `0` calls) |
+| `cache_hits` | Sum of per-case median Z3 checks bypassed via exact AST cache hits (`0` in `baseline` and `incremental`; excludes `z3.simplify` shortcuts) |
+| `geomean_speedup` | Equal-weight geometric mean of per-case `speedup` values relative to `baseline` (distinct from the aggregate time ratio `baseline.total_seconds / mode.total_seconds`) |
+
+### 2. Per-case summary metrics (`summary.csv` and `results.json["summaries"]`)
+
+One row per `(case, mode)` summarizing the valid measured repetitions:
+
+| Column / Field | Meaning |
+|---|---|
+| `case`, `category`, `mode`, `expected_status` | Manifest workload identifier, feature category, solver mode, and expected verdict |
+| `valid_runs`, `failed_runs` | Counts of measured repetitions that matched or failed `manifest.json` expectations |
+| `total_seconds` | Median `verify()` runtime (seconds) across `valid_runs` |
+| `min_seconds`, `max_seconds` | Minimum and maximum `verify()` runtime (seconds) across `valid_runs` |
+| `solver_seconds` | Median Z3 solver time (seconds) across `valid_runs` |
+| `solver_calls` | Median nontrivial Z3 `solver.check()` count across `valid_runs` |
+| `cache_hits` | Median exact-query cache hit count across `valid_runs` |
+| `speedup` | Per-case wall-clock speedup vs. baseline: `median(baseline total_seconds) / median(mode total_seconds)` |
+
+### 3. Raw trial, replay, and provenance records (`runs.csv` and `results.json`)
+
+- **`runs.csv`** (one row per measured repetition): `case`, `mode`, `repetition`, `matches_expected`, `total_seconds`, `status`, `solver_seconds`, `solver_calls`, and `cache_hits` (`results.json["runs"]` additionally retains the full serialized `Result` and counterexample trace).
+- **`results.json["replays"]`**: one entry per `(unsafe_case, mode)` recording `passed`, concrete witness `inputs`, and the baseline replay `result`.
+- **`results.json["failures"]`**: any unexpected verdicts, timeouts, worker errors, or failed replays (`[]` when clean).
+- **`results.json["metadata"]`**: UTC timestamp, OS/CPU platform, Python/`pycparser`/`z3-solver` versions, CLI parameters, timing boundary note, and `source_sha256` digests of `src/verc/**/*.py`, `benchmarks/**/*.py`, `benchmarks/cases/**/*.c`, `manifest.json`, `pyproject.toml`, and `uv.lock`.
