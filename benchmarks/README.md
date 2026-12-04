@@ -13,7 +13,6 @@
 | `__main__.py` | Package entry point for `python -m benchmarks` |
 | `runner.py` | Subprocess trial driver, mode-order rotation, and concrete C witness replay |
 | `report.py` | Per-case median/range statistics, geometric-mean aggregation, CSV/JSON serialization, and SHA-256 provenance |
-| [`results/2026-11-30/`](results/2026-11-30/) | Preserved 5-repetition reference benchmark data and source snapshot (analyzed in [`docs/evaluation.md`](../docs/evaluation.md)) |
 
 ## Running the benchmark harness
 

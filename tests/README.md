@@ -15,7 +15,6 @@
 | `stress/generator.py` | Seeded C pointer-program generator across four families (`contents`, `initialization`, `offsets`, `lifetime`) |
 | `stress/oracle.py` | Independent concrete-memory interpreter using Python lists and liveness flags (zero imports from `verc` or Z3) |
 | `stress/runner.py` | Differential test runner verifying all solver modes and `UNSAFE` witnesses against `oracle.py` |
-| [`stress/results/2026-12-01/`](stress/results/2026-12-01/) | Preserved 600-program reference summary (`summary.json`) and compressed run log (`results.json.gz`) |
 
 ## Running the unit test harness (`tests/unit/`)
 
